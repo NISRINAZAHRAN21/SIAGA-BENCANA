@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FILE INI BUKAN UNTUK DITIMPA KE PROJECT ANDA. Salin bagian-bagiannya saja:
+
+  (A) Salin 6 baris <uses-permission> ke manifest Anda, SEBELUM tag <application>.
+  (B) Salin blok <service> ke DALAM tag <application> milik Anda (sejajar dengan <activity>).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- (A) izin -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application>
+        <!-- (B) service -->
+        <service
+            android:name=".notif.MonitorService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>
